@@ -46,7 +46,7 @@ export const gadgetConfigurations: Record<string, GadgetConfiguration> = {
         branch: 'master',
         branchUrl: 'https://github.com/wikimedia-gadgets/xfdcloser/commits/master',
         instructions: [],
-        credentialsFilePath: 'bin/credentials.json',
+        credentialsFilePath: 'scripts/credentials.json',
         deployCommand: 'npm run deploy',
         wikis: ['testwiki', 'enwiki']
     },
