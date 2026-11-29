@@ -2,6 +2,8 @@
 
 A web application for deploying MediaWiki gadgets from git repos to Wikimedia wikis using OAuth with real-time streaming of deployment status.
 
+## User guide
+
 ### How to deploy a gadget?
 
 1. Access the application at **https://gadget-deploy.toolforge.org**
@@ -54,7 +56,7 @@ git clone https://github.com/user/gadget-123.git gadget-123
 
 The key used in gadget-conf.ts should match the name of the cloned directory.
 
-### Project structure
+## Project structure
 
 ```
 gadget-deploy/
@@ -68,7 +70,7 @@ gadget-deploy/
 └── package.json            # Root package.json
 ```
 
-### Setting up and testing locally 
+## Setting up and testing locally 
 
 ### 1. Prerequisites
 
@@ -141,9 +143,9 @@ npm run build:client
 npm run build:server
 ```
 
-## Run
+### 6. Run
 
-### Development mode
+#### Development mode
 
 ```bash
 # Start the server in development mode
@@ -161,7 +163,7 @@ The application will be available at:
 
 The `PORT` environment variable can be used to configure the ports on which client and server run. Backend API calls are also sent to the frontend URL. Vite proxies them to the backend (see configuration in vite.config.ts).
 
-### Production mode
+#### Production mode
 
 ```bash
 # Build the project first
@@ -172,6 +174,17 @@ npm start
 ```
 
 In production mode, the application will be available at http://localhost:3000. The client does **not** run separately. Instead, the build artefacts are served statically by the server.
+
+## Deploy gadget-deploy to Toolforge (https://gadget-deploy.toolforge.org/)
+
+To place the latest copy of this repo on the Toolforge server, and generate both the client and server build files, SSH into Toolforge, cd into the ~/www/js directory, then run the deploy script. You should do this every time you update the gadget-conf.ts file, or any other files in this repo.
+
+```
+ssh login.toolforge.org
+become gadget-deploy
+cd ~/www/js
+npm run deploy
+```
 
 ## Troubleshooting
 
