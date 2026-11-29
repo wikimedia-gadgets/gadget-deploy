@@ -55,7 +55,7 @@ function streamDeploymentUpdates(
         console.log('Connected to stream');
     }
     source.onmessage = function (msg) {
-        const text = atob(msg.data);
+        const text = new TextDecoder().decode(Uint8Array.from(atob(msg.data), char => char.charCodeAt(0)));
         const returnText = <div style={{fontWeight: 'bold', fontSize: 'larger', marginTop: '30px'}}>
             <a href="/">
                 ← Return to Wikimedia Gadget Deployer
