@@ -32,7 +32,7 @@ router.get('/stream', async (req, res) => {
 	rl.on('line', (line) => {
 		// Use ansiHtml to convert ANSI escape codes used for terminal coloring to HTML styles.
 		// Note: ansiHtml does not support all chalk colors or options.
-		res.write(`data: ${Buffer.from(ansiHtml(line), 'utf8').toString('base64')}\n\n`);
+		res.write(`data: ${JSON.stringify(ansiHtml(line))}\n\n`);
 	});
 	rl.on('close', () => {
 		res.end();
