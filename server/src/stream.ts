@@ -38,7 +38,7 @@ router.get('/stream', async (req, res) => {
 		res.end();
 	});
 
-	function output(content) {
+	function output(content: string) {
 		pass.write(content);
 	}
 	function outputSuccess() {
@@ -121,8 +121,8 @@ router.get('/stream', async (req, res) => {
 		return new Promise<void>((resolve, reject) => {
 			const proc = spawn(cmd, args, { cwd, env });
 			output(`\n${'='.repeat(80)}\n$ ${cmd} ${args.join(' ')}\n`);
-			proc.stdout.on('data', data => output(data));
-			proc.stderr.on('data', data => output(data));
+			proc.stdout.setEncoding('utf8').on('data', output);
+			proc.stderr.setEncoding('utf8').on('data', output);
 			proc.on('close', code => {
 				if (code !== 0) {
 					output(`ERROR: ${label} failed with exit code ${code}\n`);
