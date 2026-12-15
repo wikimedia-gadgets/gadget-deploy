@@ -50,6 +50,15 @@ export const gadgetConfigurations: Record<string, GadgetConfiguration> = {
         deployCommand: 'npm run deploy',
         wikis: ['testwiki', 'enwiki']
     },
+	'shortdesc-helper': {
+		name: 'Shortdesc helper',
+		branch: 'master',
+		branchUrl: 'https://github.com/wikimedia-gadgets/shortdesc-helper/commits/master',
+		instructions: [],
+		credentialsFilePath: 'scripts/credentials.json',
+		deployCommand: 'npm run deploy',
+		wikis: [ 'testwiki', 'enwiki' ],
+	},
 }
 
 export const wikiConfigurations: Record<string, WikiConfiguration> = {
