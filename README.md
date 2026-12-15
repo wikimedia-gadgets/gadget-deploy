@@ -177,7 +177,16 @@ In production mode, the application will be available at http://localhost:3000. 
 
 ## Deploy gadget-deploy to Toolforge (https://gadget-deploy.toolforge.org/)
 
-To place the latest copy of this repo on the Toolforge server, and generate both the client and server build files, SSH into Toolforge, cd into the ~/www/js directory, then run the deploy script. You should do this every time you update the gadget-conf.ts file, or any other files in this repo.
+To add a repo (only need to do this one time):
+
+```
+ssh login.toolforge.org
+become gadget-deploy
+cd ~/www/js/repos
+git clone https://github.com/user-name/repo-name.git
+```
+
+To deploy a config change (or any other change to this repo):
 
 ```
 ssh login.toolforge.org
