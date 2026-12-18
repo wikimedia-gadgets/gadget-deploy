@@ -74,7 +74,7 @@ gadget-deploy/
 
 ### 1. Prerequisites
 
-- Node.js 22+
+- Node.js 24+
 - A local MediaWiki instance (for testing), with Extension:OAuth installed.
 
 Install dependencies:
@@ -170,10 +170,18 @@ The `PORT` environment variable can be used to configure the ports on which clie
 npm run build
 
 # Start the server
-npm start
+npm test
 ```
 
 In production mode, the application will be available at http://localhost:3000. The client does **not** run separately. Instead, the build artefacts are served statically by the server.
+
+### 7. Run the tests
+
+```bash
+npm run test:unit
+```
+
+This checks that `gadget-conf.ts` loads and that every gadget entry has the right shape. It also runs in CI on pull requests.
 
 ## Deploy gadget-deploy to Toolforge (https://gadget-deploy.toolforge.org/)
 
