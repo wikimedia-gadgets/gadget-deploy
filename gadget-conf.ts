@@ -59,6 +59,15 @@ export const gadgetConfigurations: Record<string, GadgetConfiguration> = {
 		deployCommand: 'npm run deploy',
 		wikis: [ 'testwiki', 'enwiki' ],
 	},
+	'popups': {
+		name: 'Popups',
+		branch: 'master',
+		branchUrl: 'https://github.com/wikimedia-gadgets/popups/commits/master',
+		instructions: [],
+		credentialsFilePath: 'scripts/credentials.json',
+		deployCommand: 'npm run deploy',
+		wikis: [ 'testwiki', 'enwiki' ],
+	},
 }
 
 export const wikiConfigurations: Record<string, WikiConfiguration> = {
