@@ -10,6 +10,7 @@
 	"type": "module",
 	"scripts": {
 		"test": "PORT=3000 node server/dist/index.js",
+		"test:unit": "jest",
 		"build:client": "cd client && npm run build",
 		"build:server": "cd server && npm run build",
 		"build": "npm run build:client && npm run build:server",
@@ -18,5 +19,10 @@
 		"start": "/data/project/gadget-deploy/bin/node server/dist/index.js",
 		"restart": "toolforge webservice --mem 2Gi --cpu 2 node18 restart",
 		"deploy": "git pull --ff-only && npm i && npm run build && npm restart"
+	},
+	"devDependencies": {
+		"jest": "^30.5.2",
+		"ts-jest": "^29.4.15",
+		"typescript": "~5.8.3"
 	}
 }
