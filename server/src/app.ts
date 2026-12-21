@@ -9,6 +9,10 @@ import initiateRouter from "./initiate.ts";
 
 const app = express();
 
+// Redact OAuth authorization codes in logging
+morgan.token('url', (req: express.Request) => {
+	return req.originalUrl.replace(/[?&]code=[^&]*/g, 'code=<redacted>');
+});
 app.use(morgan('dev', { stream: morganStream }));
 app.use(express.json());
 app.use(express.urlencoded({extended: false}));
