@@ -1,13 +1,13 @@
 import path from "node:path";
 import {spawn} from "node:child_process";
+import { PassThrough } from 'node:stream';
+import readline from 'node:readline';
 import express from "express";
 import fs from "fs-extra";
 import ansiHtml from "ansi-html";
 import {logger} from "./logger.ts";
 import conf from "../conf.ts";
 import { gadgetConfigurations, wikiConfigurations } from "../../gadget-conf.ts";
-import { PassThrough } from 'stream';
-import readline from 'readline';
 
 const router = express.Router();
 
@@ -98,17 +98,6 @@ router.get('/stream', async (req, res) => {
 		return outputFailure(`ERROR: No access_token in response: ${JSON.stringify(tokenData)}`);
 	}
 
-	try {
-		await fs.writeFile(path.join(repoPath, gadgetConf.credentialsFilePath), JSON.stringify({
-			'site': wikiConf.apiUrl,
-			'accessToken': tokenData.access_token,
-		}), {
-			mode: 0o660
-		});
-	} catch (e) {
-		return outputFailure(`ERROR: Failed to write credentials.json: ${e.message}`);
-	}
-
 	const env = {
 		...process.env,
 		// For colorized logging
@@ -116,12 +105,14 @@ router.get('/stream', async (req, res) => {
 		// Use the node.js version from home directory, instead of the container default which is too outdated
 		PATH: `${process.env.HOME}/bin:${process.env.PATH}`,
 		// Enable scripts to know they're running in the deployment service
-		IN_DEPLOY_SERVICE: '1'
+		IN_DEPLOY_SERVICE: '1',
+		// API URL of the site being deployed to
+		API_URL: wikiConf.apiUrl,
 	};
 
-	async function runCommand(cmd, args, label, cwd) {
+	async function runCommand(cmd: string, args: string[], label: string, envOverrides: Record<string, string> = {}) {
 		return new Promise<void>((resolve, reject) => {
-			const proc = spawn(cmd, args, { cwd, env });
+			const proc = spawn(cmd, args, { cwd: repoPath, env: {...env, ...envOverrides} });
 			output(`\n${'='.repeat(80)}\n$ ${cmd} ${args.join(' ')}\n`);
 			proc.stdout.setEncoding('utf8').on('data', output);
 			proc.stderr.setEncoding('utf8').on('data', output);
@@ -142,23 +133,24 @@ router.get('/stream', async (req, res) => {
 
 	try {
 		if (!process.env.DEPLOY_CURRENT_BRANCH) {
-			await runCommand('git', ['checkout', gadgetConf.branch], 'git checkout', repoPath);
+			await runCommand('git', ['checkout', gadgetConf.branch], 'git checkout');
 		}
-		await runCommand('git', ['pull', '--ff-only', 'origin', gadgetConf.branch], 'git pull', repoPath);
-		await runCommand('npm', ['ci'], 'npm ci', repoPath);
+		await runCommand('git', ['pull', '--ff-only', 'origin', gadgetConf.branch], 'git pull');
+		await runCommand('npm', ['ci'], 'npm ci');
 
 		if (gadgetConf.buildCommand) {
 			const [program, ...args] = gadgetConf.buildCommand.split(' ');
-			await runCommand(program, args, 'build script', repoPath);
+			await runCommand(program, args, 'build script');
 		}
 		
 		const [program, ...args] = gadgetConf.deployCommand.split(' ');
-		await runCommand(program, args, 'deploy script', repoPath);
+		await runCommand(program, args, 'deploy script', {
+			// The OAuth access token is exposed only to the deployment script
+			ACCESS_TOKEN: tokenData.access_token,
+		});
 		outputSuccess();
 	} catch (e) {
 		outputFailure(`Aborted: ${e.message}`);
-	} finally {
-		await fs.remove(path.join(repoPath, gadgetConf.credentialsFilePath));
 	}
 });
 
