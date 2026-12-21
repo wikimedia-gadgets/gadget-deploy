@@ -11,7 +11,7 @@ const app = express();
 
 // Redact OAuth authorization codes in logging
 morgan.token('url', (req: express.Request) => {
-	return req.originalUrl.replace(/[?&]code=[^&]*/g, 'code=<redacted>');
+	return req.originalUrl.replace(/\bcode=[^&]*/g, 'code=<redacted>');
 });
 app.use(morgan('dev', { stream: morganStream }));
 app.use(express.json());
