@@ -131,7 +131,16 @@ router.get('/stream', async (req, res) => {
 		});
 	}
 
+	const lockFile = path.resolve(import.meta.dirname, '../../lockfiles', gadget + '.deploy.lock');
+	let lockAcquired = false;
 	try {
+		// Check if the lock file exists and is less than 5 minutes old.
+		if (await fs.pathExists(lockFile) && (await fs.stat(lockFile)).mtimeMs > Date.now() - 1000 * 60 * 5) {
+			logger.warn(`Lock file ${lockFile} exists. Skipping deployment.`);
+			return outputFailure('ERROR: Deployment already in progress. Please try again later.');
+		}
+		await fs.outputFile(lockFile, '1');
+		lockAcquired = true;
 		if (!process.env.DEPLOY_CURRENT_BRANCH) {
 			await runCommand('git', ['checkout', gadgetConf.branch], 'git checkout');
 		}
@@ -151,6 +160,10 @@ router.get('/stream', async (req, res) => {
 		outputSuccess();
 	} catch (e) {
 		outputFailure(`Aborted: ${e.message}`);
+	} finally {
+		if (lockAcquired) {
+			await fs.remove(lockFile);
+		}
 	}
 });
 
