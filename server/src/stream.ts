@@ -99,9 +99,11 @@ router.get('/stream', async (req, res) => {
 	}
 
 	try {
-		await fs.writeJson(path.join(repoPath, gadgetConf.credentialsFilePath), {
+		await fs.writeFile(path.join(repoPath, gadgetConf.credentialsFilePath), JSON.stringify({
 			'site': wikiConf.apiUrl,
 			'accessToken': tokenData.access_token,
+		}), {
+			mode: 0o660
 		});
 	} catch (e) {
 		return outputFailure(`ERROR: Failed to write credentials.json: ${e.message}`);
@@ -155,6 +157,8 @@ router.get('/stream', async (req, res) => {
 		outputSuccess();
 	} catch (e) {
 		outputFailure(`Aborted: ${e.message}`);
+	} finally {
+		await fs.remove(path.join(repoPath, gadgetConf.credentialsFilePath));
 	}
 });
 
