@@ -7,8 +7,11 @@
   "scripts": {
     "dev": "nodemon src/server.ts",
     "test": "PORT=3000 node src/server.ts",
-    "build": "esbuild src/server.ts --bundle --platform=node --format=esm --target=node24 --packages=external --outfile=dist/index.js",
+    "build": "esbuild src/server.ts --bundle --platform=node --format=esm --target=node26 --packages=external --outfile=dist/index.js",
     "start": "node dist/index.js"
+  },
+  "engines": {
+    "node": ">= 26.15.1"
   },
   "dependencies": {
     "ansi-html": "^0.0.9",

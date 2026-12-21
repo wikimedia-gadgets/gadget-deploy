@@ -74,7 +74,7 @@ gadget-deploy/
 
 ### 1. Prerequisites
 
-- Node.js 24+
+- Node.js 26+
 - A local MediaWiki instance (for testing), with Extension:OAuth installed.
 
 Install dependencies:
