@@ -9,4 +9,5 @@ dist
 .vite
 
 repos
+lockfiles
 server/conf.ts
