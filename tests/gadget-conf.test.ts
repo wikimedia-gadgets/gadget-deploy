@@ -1,7 +1,7 @@
 import { describe, expect, test } from '@jest/globals';
 import { gadgetConfigurations } from '../gadget-conf';
 
-const stringKeys = [ 'name', 'branch', 'branchUrl', 'credentialsFilePath', 'deployCommand' ];
+const stringKeys = [ 'name', 'branch', 'branchUrl', 'deployCommand' ];
 const stringArrayKeys = [ 'instructions', 'wikis' ];
 const optionalStringKeys = [ 'buildCommand' ];
 

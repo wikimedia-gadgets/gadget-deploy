@@ -3,7 +3,6 @@ interface GadgetConfiguration {
 	branch: string
 	branchUrl: string
 	instructions?: string[]
-	credentialsFilePath: string
 	buildCommand?: string
 	deployCommand: string
 	wikis: Array<keyof typeof wikiConfigurations>
@@ -19,7 +18,6 @@ export const gadgetConfigurations: Record<string, GadgetConfiguration> = {
 		branch: 'master',
 		branchUrl: 'https://github.com/wikimedia-gadgets/twinkle/commits/master',
 		instructions: [],
-		credentialsFilePath: 'scripts/credentials.json',
 		deployCommand: 'npm run deploy:cd',
 		wikis: [ 'testwiki', 'enwiki' ],
 	},
@@ -28,7 +26,6 @@ export const gadgetConfigurations: Record<string, GadgetConfiguration> = {
 		branch: 'master',
 		branchUrl: 'https://github.com/wikimedia-gadgets/afc-helper/commits/master',
 		instructions: [],
-		credentialsFilePath: 'scripts/credentials.json',
 		deployCommand: 'npm run deploy',
 		wikis: [ 'testwiki', 'enwiki' ],
 	},
@@ -37,7 +34,6 @@ export const gadgetConfigurations: Record<string, GadgetConfiguration> = {
 		branch: 'main',
 		branchUrl: 'https://gitlab.wikimedia.org/spartanarbinger/c-helper-codex-version/-/tree/main',
 		instructions: [],
-		credentialsFilePath: 'scripts/credentials.json',
 		deployCommand: 'npm run deploy:cd',
 		wikis: [ 'testwiki','frwiki'],
 	},
@@ -46,7 +42,6 @@ export const gadgetConfigurations: Record<string, GadgetConfiguration> = {
         branch: 'master',
         branchUrl: 'https://github.com/wikimedia-gadgets/xfdcloser/commits/master',
         instructions: [],
-        credentialsFilePath: 'scripts/credentials.json',
         deployCommand: 'npm run deploy',
         wikis: ['testwiki', 'enwiki']
     },
@@ -55,7 +50,6 @@ export const gadgetConfigurations: Record<string, GadgetConfiguration> = {
 		branch: 'master',
 		branchUrl: 'https://github.com/wikimedia-gadgets/shortdesc-helper/commits/master',
 		instructions: [],
-		credentialsFilePath: 'scripts/credentials.json',
 		deployCommand: 'npm run deploy',
 		wikis: [ 'testwiki', 'enwiki' ],
 	},
@@ -64,7 +58,6 @@ export const gadgetConfigurations: Record<string, GadgetConfiguration> = {
 		branch: 'master',
 		branchUrl: 'https://github.com/wikimedia-gadgets/popups/commits/master',
 		instructions: [],
-		credentialsFilePath: 'scripts/credentials.json',
 		deployCommand: 'npm run deploy',
 		wikis: [ 'testwiki', 'enwiki' ],
 	},
