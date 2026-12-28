@@ -61,6 +61,14 @@ export const gadgetConfigurations: Record<string, GadgetConfiguration> = {
 		deployCommand: 'npm run deploy',
 		wikis: [ 'testwiki', 'enwiki' ],
 	},
+	'reftoolbar': {
+		name: 'RefToolbar',
+		branch: 'main',
+		branchUrl: 'https://github.com/wikimedia-gadgets/reftoolbar/commits/main',
+		instructions: [],
+		deployCommand: 'npm run deploy',
+		wikis: [ 'testwiki', 'enwiki' ],
+	},
 }
 
 export const wikiConfigurations: Record<string, WikiConfiguration> = {
