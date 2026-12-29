@@ -145,7 +145,7 @@ router.get('/stream', async (req, res) => {
 			await runCommand('git', ['checkout', gadgetConf.branch], 'git checkout');
 		}
 		await runCommand('git', ['pull', '--ff-only', 'origin', gadgetConf.branch], 'git pull');
-		await runCommand('npm', ['ci'], 'npm ci');
+		await runCommand('npm', ['install', '--no-save', '--prefer-offline', '--no-audit'], 'npm install');
 
 		if (gadgetConf.buildCommand) {
 			const [program, ...args] = gadgetConf.buildCommand.split(' ');
